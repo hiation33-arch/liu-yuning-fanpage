@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>刘宇宁 · Liu Yuning — Fan Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0B10;
+    --ink-2: #0F1117;
+    --ink-3: #151823;
+    --line: rgba(224, 214, 196, 0.12);
+    --line-strong: rgba(224, 214, 196, 0.22);
+    --ivory: #EDE4D1;
+    --ivory-dim: rgba(237, 228, 209, 0.62);
+    --ivory-mute: rgba(237, 228, 209, 0.38);
+    --crimson: oklch(0.58 0.16 20);
+    --crimson-dim: oklch(0.42 0.11 20);
+    --gold: oklch(0.78 0.08 80);
+    --serif: "Cormorant Garamond", "Noto Serif SC", "Noto Serif KR", serif;
+    --cn: "Noto Serif SC", serif;
+    --kr: "Gowun Batang", "Noto Serif KR", serif;
+    --sans: "Inter", "Noto Serif KR", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--ink); color: var(--ivory); font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 70% -10%, rgba(180, 60, 60, 0.09), transparent 60%),
+      radial-gradient(900px 700px at 10% 30%, rgba(60, 80, 130, 0.08), transparent 60%),
+      var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* film grain */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-dim); }
+  .serif { font-family: var(--serif); }
+  .cn { font-family: var(--cn); }
+  .kr { font-family: var(--kr); letter-spacing: 0.02em; }
+  .kr-mono { font-family: var(--kr); letter-spacing: 0.3em; font-size: 12px; color: var(--ivory-dim); }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 44px;
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    background: linear-gradient(to bottom, rgba(10,11,16,0.75), rgba(10,11,16,0.25));
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-mark {
+    width: 34px; height: 34px; border: 1px solid var(--line-strong);
+    display: grid; place-items: center;
+    font-family: var(--cn); font-weight: 500; font-size: 15px; color: var(--ivory);
+    letter-spacing: -0.02em;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1; }
+  .brand-text .cn { font-size: 14px; letter-spacing: 0.16em; color: var(--ivory); }
+  .brand-text .en { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.22em; color: var(--ivory-mute); margin-top: 4px; text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ivory-dim); transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--ivory); }
+  .nav-cta {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 10px 18px; border: 1px solid var(--line-strong);
+    transition: all 0.3s; color: var(--ivory);
+  }
+  .nav-cta:hover { border-color: var(--crimson); color: var(--ivory); background: rgba(180,60,60,0.1); }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: grid; grid-template-columns: 1fr; align-items: end;
+    padding: 140px 44px 60px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-bg img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(0.7) contrast(1.05) brightness(0.85);
+  }
+  .hero-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10,11,16,0.55) 0%, rgba(10,11,16,0.2) 40%, rgba(10,11,16,0.95) 100%),
+      linear-gradient(90deg, rgba(10,11,16,0.7) 0%, transparent 50%, rgba(10,11,16,0.5) 100%);
+  }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .hero-meta {
+    display: flex; justify-content: space-between; align-items: end;
+    margin-bottom: 36px; gap: 40px;
+  }
+  .hero-meta-left { display: flex; flex-direction: column; gap: 10px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--ivory-dim);
+  }
+  .hero-tag .dot { width: 6px; height: 6px; background: var(--crimson); border-radius: 50%; box-shadow: 0 0 12px var(--crimson); }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(80px, 13vw, 200px);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    color: var(--ivory);
+    margin-bottom: 8px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+  }
+  .hero h1 .sm {
+    display: block;
+    font-family: var(--cn);
+    font-size: 0.22em;
+    letter-spacing: 0.4em;
+    color: var(--ivory-dim);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .hero-sub {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px; margin-top: 40px;
+  }
+  .hero-sub p {
+    font-family: var(--serif); font-size: 20px; font-weight: 300; font-style: italic;
+    color: var(--ivory-dim); line-height: 1.55; max-width: 520px;
+  }
+  .hero-info {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    align-self: end;
+  }
+  .hero-info .item { display: flex; flex-direction: column; gap: 6px; }
+  .hero-info .item .label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--ivory-mute); text-transform: uppercase; }
+  .hero-info .item .val { font-family: var(--serif); font-size: 22px; color: var(--ivory); }
+
+  /* vertical left text */
+  .hero-vertical {
+    position: absolute; left: 44px; top: 50%; transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.4em; color: var(--ivory-mute);
+    z-index: 3;
+  }
+
+  .scroll-hint {
+    position: absolute; right: 44px; bottom: 30px; z-index: 3;
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; color: var(--ivory-dim); text-transform: uppercase;
+  }
+  .scroll-hint .line { width: 60px; height: 1px; background: var(--ivory-dim); position: relative; overflow: hidden; }
+  .scroll-hint .line::after {
+    content: ""; position: absolute; inset: 0; background: var(--ivory); transform: translateX(-100%);
+    animation: scrollpulse 2.2s ease-in-out infinite;
+  }
+  @keyframes scrollpulse {
+    0% { transform: translateX(-100%); }
+    60% { transform: translateX(100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* ============ SECTION WRAP ============ */
+  section { position: relative; padding: 140px 44px; }
+  .wrap { max-width: 1400px; margin: 0 auto; }
+
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 40px; margin-bottom: 60px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+  .section-head .idx { font-family: var(--mono); font-size: 11px; letter-spacing: 0.28em; color: var(--ivory-mute); text-transform: uppercase; }
+  .section-head h2 {
+    font-family: var(--serif); font-weight: 300; font-size: clamp(40px, 5vw, 72px);
+    line-height: 1; letter-spacing: -0.025em; color: var(--ivory);
+    flex: 1;
+  }
+  .section-head h2 em { font-style: italic; color: var(--gold); }
+  .section-head .cn-sub { font-family: var(--cn); font-size: 13px; letter-spacing: 0.4em; color: var(--ivory-dim); font-weight: 300; }
+
+  /* ============ VIDEO ============ */
+  .video-stage {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #000;
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .video-stage::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: url("images/performance.jpg");
+    background-size: cover; background-position: center;
+    filter: brightness(0.6) contrast(1.05) saturate(0.8);
+    transition: transform 0.8s ease, filter 0.6s ease;
+  }
+  .video-stage:hover::before { transform: scale(1.04); filter: brightness(0.75) contrast(1.05); }
+  .video-stage::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,11,16,0.9), transparent 60%);
+  }
+  .video-play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 3; width: 120px; height: 120px; border-radius: 50%;
+    border: 1px solid rgba(237,228,209,0.4);
+    display: grid; place-items: center;
+    background: rgba(10,11,16,0.4); backdrop-filter: blur(6px);
+    transition: all 0.4s;
+  }
+  .video-stage:hover .video-play { background: rgba(180,60,60,0.3); border-color: var(--crimson); transform: translate(-50%, -50%) scale(1.06); }
+  .video-play::before {
+    content: ""; display: block;
+    width: 0; height: 0;
+    border-left: 20px solid var(--ivory);
+    border-top: 13px solid transparent;
+    border-bottom: 13px solid transparent;
+    margin-left: 6px;
+  }
+  .video-play-ring {
+    position: absolute; inset: -20px;
+    border-radius: 50%; border: 1px solid rgba(237,228,209,0.12);
+    animation: pulsering 3s ease-in-out infinite;
+  }
+  @keyframes pulsering {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.15); opacity: 0.9; }
+  }
+
+  .video-caption {
+    position: absolute; left: 32px; right: 32px; bottom: 28px; z-index: 3;
+    display: flex; justify-content: space-between; align-items: end; gap: 24px;
+  }
+  .video-caption .title { font-family: var(--serif); font-size: 28px; font-style: italic; color: var(--ivory); }
+  .video-caption .meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; color: var(--ivory-dim); text-transform: uppercase; }
+
+  .video-chapters {
+    margin-top: 24px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .chapter {
+    padding: 20px 24px;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 8px;
+    cursor: pointer; transition: background 0.3s;
+  }
+  .chapter:last-child { border-right: none; }
+  .chapter:hover { background: rgba(237,228,209,0.03); }
+  .chapter.active { background: rgba(180,60,60,0.06); }
+  .chapter .ts { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--ivory-mute); }
+  .chapter .name { font-family: var(--serif); font-size: 20px; color: var(--ivory); font-style: italic; }
+  .chapter.active .ts { color: var(--crimson); }
+
+  /* ============ PLATFORMS ============ */
+  .platforms {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border: 1px solid var(--line);
+  }
+  .platform {
+    position: relative;
+    padding: 40px 32px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 18px;
+    min-height: 240px;
+    transition: all 0.5s;
+    overflow: hidden;
+  }
+  .platform:nth-child(4n) { border-right: none; }
+  .platform:nth-last-child(-n+4):nth-child(n+5), .platform:nth-last-child(-n+4) { border-bottom: none; }
+  .platform::before {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 1px;
+    background: var(--crimson); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+  .platform:hover { background: rgba(237,228,209,0.025); }
+  .platform:hover::before { transform: scaleX(1); }
+
+  .platform-head { display: flex; justify-content: space-between; align-items: start; }
+  .platform-icon {
+    width: 44px; height: 44px; border: 1px solid var(--line-strong);
+    display: grid; place-items: center;
+    color: var(--ivory);
+    transition: all 0.4s;
+  }
+  .platform:hover .platform-icon { border-color: var(--crimson); color: var(--crimson); }
+  .platform-icon svg { width: 20px; height: 20px; }
+
+  .platform-num { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--ivory-mute); }
+  .platform-name { font-family: var(--serif); font-size: 28px; font-weight: 400; letter-spacing: -0.01em; color: var(--ivory); margin-top: auto; }
+  .platform-name em { font-style: italic; color: var(--gold); }
+  .platform-handle { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--ivory-dim); }
+  .platform-stat { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .platform-stat .count { font-family: var(--serif); font-size: 16px; font-style: italic; color: var(--ivory); white-space: nowrap; }
+  .platform-stat .arrow {
+    width: 22px; height: 22px; border: 1px solid var(--line-strong); border-radius: 50%;
+    display: grid; place-items: center; font-family: var(--mono); font-size: 10px; color: var(--ivory-dim);
+    transition: all 0.4s;
+  }
+  .platform:hover .platform-stat .arrow { background: var(--crimson); border-color: var(--crimson); color: var(--ivory); transform: rotate(-45deg); }
+
+  /* ============ DISCOGRAPHY ============ */
+  .discog {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 80px;
+  }
+  .release-list { display: flex; flex-direction: column; }
+  .release {
+    display: grid; grid-template-columns: 32px minmax(0,1fr) auto 72px; gap: 20px;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    cursor: pointer; transition: all 0.4s;
+    position: relative;
+  }
+  .release:last-child { border-bottom: 1px solid var(--line); }
+  .release::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: var(--crimson); transform: scaleY(0); transition: transform 0.4s;
+  }
+  .release:hover { padding-left: 16px; }
+  .release:hover::before { transform: scaleY(1); }
+  .release .num { font-family: var(--mono); font-size: 11px; color: var(--ivory-mute); letter-spacing: 0.12em; }
+  .release .title { font-family: var(--serif); font-size: 24px; color: var(--ivory); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .release .title .cn { font-family: var(--cn); font-style: normal; font-size: 18px; display: block; color: var(--ivory-dim); letter-spacing: 0.08em; margin-top: 2px; white-space: nowrap; }
+  .release .year { font-family: var(--mono); font-size: 11px; color: var(--ivory-dim); letter-spacing: 0.14em; }
+  .release .len { font-family: var(--mono); font-size: 11px; color: var(--ivory-mute); text-align: right; letter-spacing: 0.14em; }
+
+  .discog-side {
+    position: sticky; top: 120px; align-self: start;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .cover-stage {
+    aspect-ratio: 1; width: 100%;
+    background-image: url("images/hero-concert.jpg");
+    background-size: cover; background-position: center;
+    position: relative;
+    filter: saturate(0.7) contrast(1.05);
+  }
+  .cover-stage::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(10,11,16,0.5));
+  }
+  .cover-meta {
+    position: absolute; left: 24px; right: 24px; bottom: 24px;
+    display: flex; justify-content: space-between; align-items: end; gap: 16px;
+    z-index: 2;
+  }
+  .cover-meta .t { font-family: var(--serif); font-size: 36px; font-style: italic; color: var(--ivory); line-height: 1; }
+  .cover-meta .y { font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; color: var(--ivory-dim); }
+  .discog-side .blurb {
+    font-family: var(--serif); font-size: 17px; font-style: italic; color: var(--ivory-dim); line-height: 1.6;
+  }
+
+  /* ============ QUOTE ============ */
+  .quote-section {
+    text-align: center;
+    padding: 200px 44px;
+    background: linear-gradient(to bottom, transparent, rgba(15,17,23,0.6) 50%, transparent);
+    position: relative;
+  }
+  .quote-section::before, .quote-section::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 1px; background: var(--line-strong);
+  }
+  .quote-section::before { top: 80px; }
+  .quote-section::after { bottom: 80px; }
+  .quote-section blockquote {
+    font-family: var(--serif); font-weight: 300; font-style: italic;
+    font-size: clamp(32px, 5vw, 62px);
+    line-height: 1.15; color: var(--ivory);
+    max-width: 1100px; margin: 0 auto;
+    letter-spacing: -0.015em;
+  }
+  .quote-section blockquote em { color: var(--gold); }
+  .quote-section .quote-mark {
+    font-family: var(--serif); font-size: 140px; color: var(--crimson-dim); line-height: 0.6; margin-bottom: 20px; font-style: italic;
+  }
+  .quote-section cite {
+    display: block; margin-top: 40px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.28em; color: var(--ivory-dim); text-transform: uppercase; font-style: normal;
+  }
+
+  /* ============ TOUR ============ */
+  .tour-list {
+    border-top: 1px solid var(--line);
+  }
+  .tour-row {
+    display: grid; grid-template-columns: 120px 1fr 1fr 1fr 140px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    gap: 24px;
+    transition: background 0.3s;
+  }
+  .tour-row:hover { background: rgba(237,228,209,0.02); }
+  .tour-row .date { font-family: var(--serif); font-size: 24px; color: var(--ivory); font-style: italic; }
+  .tour-row .date .m { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--ivory-mute); display: block; font-style: normal; }
+  .tour-row .city { font-family: var(--serif); font-size: 22px; color: var(--ivory); }
+  .tour-row .city .cn { font-family: var(--cn); font-size: 14px; color: var(--ivory-dim); display: block; letter-spacing: 0.2em; margin-top: 2px; }
+  .tour-row .venue { font-family: var(--sans); font-size: 14px; color: var(--ivory-dim); }
+  .tour-row .status {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 6px 10px; border: 1px solid var(--line-strong);
+    display: inline-block; justify-self: start;
+  }
+  .tour-row .status.sold { color: var(--crimson); border-color: var(--crimson-dim); }
+  .tour-row .status.avail { color: var(--gold); border-color: var(--gold); }
+  .tour-row .status.done { color: var(--ivory-mute); border-color: var(--line); }
+  .tour-row .status.live { color: var(--gold); border-color: var(--gold); background: rgba(212, 175, 95, 0.08); display: inline-flex; align-items: center; gap: 8px; }
+  .tour-row .status .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 10px var(--crimson); animation: livepulse 1.4s ease-in-out infinite; }
+  @keyframes livepulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+  .tour-row.past { opacity: 0.38; }
+  .tour-row.past:hover { opacity: 0.6; }
+  .tour-row.today { background: linear-gradient(90deg, rgba(212,175,95,0.06), transparent 70%); border-bottom-color: var(--gold); position: relative; }
+  .tour-row.today::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+  .tour-row.today .date, .tour-row.today .city { color: var(--gold); }
+  .tour-row.today .city .cn { color: rgba(212,175,95,0.6); }
+  .btn-ticket.ghost { color: var(--ivory-mute); border-color: var(--line); cursor: default; pointer-events: none; }
+  .btn-ticket.gold { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+  .btn-ticket.gold:hover { background: var(--ivory); border-color: var(--ivory); color: var(--ink); }
+  .tour-row .btn-ticket {
+    justify-self: end;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 12px 20px; border: 1px solid var(--line-strong);
+    transition: all 0.3s;
+  }
+  .tour-row .btn-ticket:hover { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
+
+  /* ============ GALLERY ============ */
+  .gallery {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-rows: 340px 260px;
+    gap: 4px;
+  }
+  .gal-item {
+    position: relative; overflow: hidden;
+    background: var(--ink-3);
+  }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; filter: saturate(0.75) contrast(1.05); }
+  .gal-item:hover img { transform: scale(1.06); }
+  .gal-item::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,11,16,0.7), transparent 50%);
+    pointer-events: none;
+  }
+  .gal-item .cap {
+    position: absolute; left: 20px; bottom: 16px; z-index: 2;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--ivory-dim); text-transform: uppercase;
+  }
+  .gal-1 { grid-row: span 2; }
+  .gal-ph {
+    display: grid; place-items: center;
+    background:
+      repeating-linear-gradient(135deg, rgba(237,228,209,0.025) 0 2px, transparent 2px 12px),
+      var(--ink-3);
+  }
+  .gal-ph span {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; color: var(--ivory-mute); text-transform: uppercase;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    padding: 80px 44px 40px;
+    border-top: 1px solid var(--line);
+    background: var(--ink-2);
+  }
+  .footer-grid {
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+    padding-bottom: 60px; border-bottom: 1px solid var(--line);
+  }
+  .footer-brand h3 {
+    font-family: var(--serif); font-size: 44px; font-weight: 300; font-style: italic;
+    color: var(--ivory); line-height: 1;
+  }
+  .footer-brand h3 .cn { display: block; font-family: var(--cn); font-size: 18px; font-style: normal; letter-spacing: 0.3em; color: var(--ivory-dim); margin-top: 12px; }
+  .footer-brand p { margin-top: 20px; font-family: var(--serif); font-size: 15px; font-style: italic; color: var(--ivory-dim); max-width: 360px; line-height: 1.6; }
+
+  .footer-col h4 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; color: var(--ivory-mute); text-transform: uppercase; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a { font-family: var(--serif); font-size: 16px; color: var(--ivory); font-style: italic; transition: color 0.3s; }
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1400px; margin: 24px auto 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; color: var(--ivory-mute); text-transform: uppercase;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 20px 40px; }
+    .hero-vertical { display: none; }
+    .hero-sub { grid-template-columns: 1fr; gap: 30px; }
+    .hero-info { grid-template-columns: repeat(3,1fr); gap: 12px; }
+    section { padding: 80px 20px; }
+    .section-head { flex-direction: column; align-items: start; gap: 12px; }
+    .platforms { grid-template-columns: repeat(2,1fr); }
+    .platform:nth-child(4n) { border-right: 1px solid var(--line); }
+    .platform:nth-child(2n) { border-right: none; }
+    .discog { grid-template-columns: 1fr; gap: 40px; }
+    .discog-side { position: static; }
+    .tour-row { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tour-row .venue, .tour-row .status { display: none; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+    .gal-1 { grid-column: span 2; grid-row: auto; }
+    .video-chapters { grid-template-columns: 1fr 1fr; }
+    .chapter:nth-child(2n) { border-right: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-mark">宁</div>
+    <div class="brand-text">
+      <span class="cn">刘宇宁 · 류위닝</span>
+      <span class="en">Liu Yuning · Korean Fan Page</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="https://www.notion.so/33ffaf44f3828055ba43e34a7197a51f" target="_blank" rel="noopener">무대 · Stage</a>
+    <a href="https://weibo.com/u/5456865382" target="_blank" rel="noopener">채널 · Channels</a>
+    <a href="https://www.notion.so/e4afaf44f382827d82750138271c3ef0" target="_blank" rel="noopener">음악 · Music</a>
+    <a href="https://www.notion.so/33ffaf44f382802facacc1982b6cfccb" target="_blank" rel="noopener">투어 · Tour</a>
+    <a href="https://weibo.com/u/7315867397" target="_blank" rel="noopener">갤러리 · Gallery</a>
+  </div>
+  <a href="https://github.com/hiation33-arch/liu-yuning-search" target="_blank" rel="noopener" class="nav-cta">검색 도우미 · Search</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <a href="https://weibo.com/u/7315867397" target="_blank" rel="noopener" style="display:block; position:absolute; inset:0; z-index:3;"></a>
+  <div class="hero-bg">
+    <img src="images/hero-concert.jpg" alt="Liu Yuning on stage" />
+  </div>
+  <div class="hero-vertical">LIU YUNING · EST. 1990 · NBA乐队 · SINCE 2018</div>
+
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span class="mono hero-tag"><span class="dot"></span> 월드 투어 진행 중 · 新·生 Tour 2026</span>
+        <span class="mono">한국 팬 아카이브 · Vol. VII</span>
+      </div>
+      <span class="mono">Est. Shanghai · 2018</span>
+    </div>
+
+    <h1>
+      <span class="sm">刘 · 宇 · 宁  —  류 · 위 · 닝</span>
+      Liu <em>Yuning</em>
+    </h1>
+
+    <div class="hero-sub">
+      <p>거리에서 무대까지 — 꿈 하나로 몇 년을 거리 라이브로 노래하며 버텼고, 성대 결절도 그를 멈추지 못했다. 수술 후 더 단단해진 목소리로 돌아온 그는 지금 OST 킹이자 배우로, 자신만의 무대를 계속 넓혀가고 있다.</p>
+      <div class="hero-info">
+        <div class="item">
+          <span class="label">데뷔 · Debut</span>
+          <span class="val">2018</span>
+        </div>
+        <div class="item">
+          <span class="label">장르 · Genre</span>
+          <span class="val serif"><em>Pop · Rock</em></span>
+        </div>
+        <div class="item">
+          <span class="label">데뷔 · Debut Day</span>
+          <span class="val serif" id="debut-counter" style="color: var(--gold); font-style: italic;">+0000일</span>
+        </div>
+        <div class="item">
+          <span class="label">고향 · Home</span>
+          <span class="val">辽宁 라오닝</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>스크롤 · Scroll</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<!-- VIDEO -->
+<section id="stage">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">§ 01 — 영상 · Moving Image</span>
+      <h2>무대 위의 <em>그</em> · Live from the stage</h2>
+      <span class="cn-sub">舞 · 台 · 现 · 场</span>
+    </div>
+
+    <a href="https://www.youtube.com/watch?v=coF9HsB5RoE&list=RDcoF9HsB5RoE&start_radio=1" target="_blank" rel="noopener">
+    <div class="video-stage">
+      <div class="video-play">
+        <div class="video-play-ring"></div>
+      </div>
+      <div class="video-caption">
+        <div>
+          <div class="mono" style="margin-bottom: 8px;">— 피처드 퍼포먼스 · Featured Performance</div>
+          <div class="title">《开到荼蘼 · 개도도미》 2026 微博之夜 · 헤비록 버전</div>
+        </div>
+        <div class="meta">2026 · 微博之夜 · HIGHLIGHT</div>
+      </div>
+    </div>
+    </a>
+
+
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="quote-mark">“</div>
+  <blockquote style="font-family: var(--kr); font-style: normal; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.55; letter-spacing: -0.005em; max-width: 1000px;">
+    거리에서 무대까지 — 꿈 하나로 몇 년을 <em style="font-style: normal;">거리 라이브</em>로 노래하며 버텼고,<br/>
+    <em style="font-style: normal;">성대 결절</em>도 그를 멈추지 못했다.<br/>
+    수술 후 더 단단해진 목소리로 돌아온 그는 지금 <em style="font-style: normal;">OST 킹</em>이자 배우로,<br/>
+    자신만의 무대를 계속 넓혀가고 있다.
+  </blockquote>
+  <cite>— 류위닝의 여정 · The Journey of Liu Yuning</cite>
+</section>
+
+<!-- DISCOGRAPHY -->
+<section id="music">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">§ 03 — 음악 · Sound</span>
+      <h2>선정 <em>디스코그래피</em> · Selected discography</h2>
+      <span class="cn-sub">精 · 选 · 作 · 品</span>
+    </div>
+
+    <div class="discog">
+      <div class="release-list">
+        <div class="release">
+          <span class="num">01</span>
+          <div class="title">장쩐더<span class="cn">张震的</span></div>
+          <span class="year">Single · 거리 라이브 대표곡</span>
+          <span class="len"></span>
+        </div>
+        <div class="release">
+          <span class="num">02</span>
+          <div class="title">광년지외<span class="cn">光年之外</span></div>
+          <span class="year">Cover</span>
+          <span class="len"></span>
+        </div>
+        <div class="release">
+          <span class="num">03</span>
+          <div class="title">봉상<span class="cn">奉上</span></div>
+          <span class="year">2023 · OST 《一念关山》</span>
+          <span class="len"></span>
+        </div>
+        <div class="release">
+          <span class="num">04</span>
+          <div class="title">봉월<span class="cn">烽月</span></div>
+          <span class="year">OST 《折腰》 · 본인 출연작</span>
+          <span class="len"></span>
+        </div>
+        <div class="release">
+          <span class="num">05</span>
+          <div class="title">장풍요<span class="cn">长风谣</span></div>
+          <span class="year">OST 《书卷一梦》 · 오프닝 주제곡</span>
+          <span class="len"></span>
+        </div>
+        <div class="release">
+          <span class="num">06</span>
+          <div class="title">지펀인<span class="cn">纸片人</span></div>
+          <span class="year">OST 《书卷一梦》</span>
+          <span class="len"></span>
+        </div>
+        <div class="release">
+          <span class="num">07</span>
+          <div class="title">유원<span class="cn">惟愿</span></div>
+          <span class="year">OST 《珠帘玉幕》</span>
+          <span class="len"></span>
+        </div>
+        <div class="release">
+          <span class="num">08</span>
+          <div class="title">너의 이름을 만 번 부르다<span class="cn">把你的名字念一万遍</span></div>
+          <span class="year">2025 · Live 《音乐缘计划2》</span>
+          <span class="len"></span>
+        </div>
+        <div class="release">
+          <span class="num">09</span>
+          <div class="title">어쩌면 우리 그냥 이렇게 끝내자<span class="cn">或许我们就这样算了</span></div>
+          <span class="year">2025 · Live 《音乐缘计划2》</span>
+          <span class="len"></span>
+        </div>
+        <div class="release" style="border-color: var(--gold); background: rgba(183,145,80,0.06);">
+          <span class="num" style="color: var(--gold);">10</span>
+          <div class="title" style="color: var(--gold);">개도도미<span class="cn" style="color: var(--gold);">开到荼蘼</span></div>
+          <span class="year" style="color: var(--gold);">2026 · Cover Live · 微博之夜 헤비록 버전 · HIGHLIGHT</span>
+          <span class="len"></span>
+        </div>
+      </div>
+
+      <aside class="discog-side">
+        <div class="cover-stage">
+          <div class="cover-meta">
+            <div class="t">너의 이름을 만 번 부르다<br/><span style="font-family: var(--cn); font-style: normal; font-size: 18px; letter-spacing: 0.3em; color: var(--ivory-dim);">把你的名字念一万遍</span></div>
+            <div class="y">2025 · Live 《音乐缘计划2》</div>
+          </div>
+        </div>
+        <p class="blurb">"너의 이름을 만 번 부르다 — 2025년 《音乐缘计划2》 무대. 온 마음이 오직 한 사람으로 가득 찬 노래."</p>
+        <div style="display:flex; gap: 12px; flex-wrap: wrap;">
+          <a href="#" class="nav-cta" style="padding: 10px 16px;">QQ 뮤직에서 듣기</a>
+          <a href="#" class="nav-cta" style="padding: 10px 16px;">NetEase에서 듣기</a>
+          <a href="#" class="nav-cta" style="padding: 10px 16px;">Spotify에서 듣기</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- TOUR -->
+<section id="tour">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">§ 04 — 일정 · Itinerary</span>
+      <h2>刘宇宁的 <em>2025–2026</em> 巡演 · 新生 Tour</h2>
+      <span class="cn-sub">巡 · 回 · 演 · 唱 · 会</span>
+    </div>
+
+    <div class="tour-list">
+      <div class="tour-row past">
+        <div class="date">07.19<span class="m">2025 · Jul</span></div>
+        <div class="city">Shenzhen<span class="cn">선 전 · 深 圳</span></div>
+        <div class="venue">Day 1–2</div>
+        <span class="status done">공연 완료 · Completed</span>
+        <span class="btn-ticket ghost">— 종료</span>
+      </div>
+      <div class="tour-row past">
+        <div class="date">08.02<span class="m">2025 · Aug</span></div>
+        <div class="city">Wuhan<span class="cn">우 한 · 武 汉</span></div>
+        <div class="venue">Day 1–2</div>
+        <span class="status done">공연 완료 · Completed</span>
+        <span class="btn-ticket ghost">— 종료</span>
+      </div>
+      <div class="tour-row past">
+        <div class="date">09.26<span class="m">2025 · Sep</span></div>
+        <div class="city">Shanghai<span class="cn">상 하 이 · 上 海</span></div>
+        <div class="venue">Day 1–2</div>
+        <span class="status done">공연 완료 · Completed</span>
+        <span class="btn-ticket ghost">— 종료</span>
+      </div>
+      <div class="tour-row past">
+        <div class="date">10.25<span class="m">2025 · Oct</span></div>
+        <div class="city">Xi'an<span class="cn">시 안 · 西 安</span></div>
+        <div class="venue">Single night</div>
+        <span class="status done">공연 완료 · Completed</span>
+        <span class="btn-ticket ghost">— 종료</span>
+      </div>
+      <div class="tour-row past">
+        <div class="date">11.15<span class="m">2025 · Nov</span></div>
+        <div class="city">Beijing<span class="cn">베 이 징 · 北 京</span></div>
+        <div class="venue">Day 1–2</div>
+        <span class="status done">공연 완료 · Completed</span>
+        <span class="btn-ticket ghost">— 종료</span>
+      </div>
+      <div class="tour-row past">
+        <div class="date">12.20<span class="m">2025 · Dec</span></div>
+        <div class="city">Dalian<span class="cn">다 롄 · 大 连</span></div>
+        <div class="venue">Single night</div>
+        <span class="status done">공연 완료 · Completed</span>
+        <span class="btn-ticket ghost">— 종료</span>
+      </div>
+      <div class="tour-row past">
+        <div class="date">01.10<span class="m">2026 · Jan</span></div>
+        <div class="city">Chengdu<span class="cn">청 두 · 成 都</span></div>
+        <div class="venue">Day 1–2</div>
+        <span class="status done">공연 완료 · Completed</span>
+        <span class="btn-ticket ghost">— 종료</span>
+      </div>
+      <div class="tour-row past">
+        <div class="date">03.14<span class="m">2026 · Mar</span></div>
+        <div class="city">Hangzhou<span class="cn">항 저 우 · 杭 州</span></div>
+        <div class="venue">Day 1–2</div>
+        <span class="status done">공연 완료 · Completed</span>
+        <span class="btn-ticket ghost">— 종료</span>
+      </div>
+      <div class="tour-row today">
+        <div class="date">04.18<span class="m">2026 · Apr</span></div>
+        <div class="city">Nanjing<span class="cn">난 징 · 南 京</span></div>
+        <div class="venue">Day 1–2 · FINAL STAGE</div>
+        <span class="status live"><span class="live-dot"></span>🔴 TODAY · 오늘 공연</span>
+        <a href="#" class="btn-ticket gold">최종 무대 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Liu <em>Yuning</em><span class="cn">刘 · 宇 · 宁 — 류 · 위 · 닝</span></h3>
+      <p>팬들이 만든 비공식 아카이브 — 그의 목소리, 무대, 그리고 앞으로의 날들을 위해.</p>
+    </div>
+    <div class="footer-col">
+      <h4>둘러보기 · Explore</h4>
+      <ul>
+        <li><a href="#stage">무대 · Stage</a></li>
+        <li><a href="#music">음악 · Music</a></li>
+        <li><a href="#tour">투어 · Tour</a></li>
+        <li><a href="https://weibo.com/u/7315867397" target="_blank" rel="noopener">갤러리 · Gallery</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>듣기 · Listen</h4>
+      <ul>
+        <li><a href="#">QQ Music</a></li>
+        <li><a href="#">NetEase Cloud</a></li>
+        <li><a href="#">Spotify</a></li>
+        <li><a href="#">Apple Music</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>공식 계정 · Official</h4>
+      <ul>
+        <li><a href="https://weibo.com/u/5456865382" target="_blank" rel="noopener">류위닝 공식 웨이보</a></li>
+        <li><a href="https://weibo.com/u/7315867397" target="_blank" rel="noopener">류위닝 공작실 웨이보</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© MMXXVI · 비공식 팬 아카이브 · Unofficial Fan Archive</span>
+    <span>한국 팬들이 사랑을 담아 · Made with ♡ in Seoul</span>
+  </div>
+</footer>
+
+<script>
+  function playVideo(el) {
+    // placeholder interaction — in prod, swap in an iframe embed
+    el.style.opacity = '0.6';
+    setTimeout(() => { el.style.opacity = '1'; }, 300);
+  }
+
+  // Chapter switching
+  document.querySelectorAll('.chapter').forEach(ch => {
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+      ch.classList.add('active');
+    });
+  });
+
+  // Debut counter — 2018-09-03
+  (function(){
+    const debut = new Date('2018-09-03T00:00:00');
+    const now = new Date();
+    const days = Math.floor((now - debut) / 86400000);
+    const el = document.getElementById('debut-counter');
+    if (el) el.textContent = '+' + String(days).padStart(4, '0') + '일';
+  })();
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.offsetTop - 60, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
