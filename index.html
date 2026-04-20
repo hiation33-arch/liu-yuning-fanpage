@@ -516,6 +516,39 @@
     font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; color: var(--ivory-mute); text-transform: uppercase;
   }
 
+
+  /* ============ HAMBURGER MENU ============ */
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 4px; background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 1.5px;
+    background: var(--ivory); transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,11,16,0.97);
+    z-index: 200;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--serif); font-size: 32px; font-style: italic;
+    color: var(--ivory); letter-spacing: 0.04em;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .close-btn {
+    position: absolute; top: 24px; right: 24px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+    color: var(--ivory-dim); cursor: pointer; background: none; border: none;
+    text-transform: uppercase;
+  }
+
   /* ============ RESPONSIVE ============ */
   @media (max-width: 900px) {
     .nav { padding: 16px 20px; }
@@ -538,6 +571,14 @@
     .video-chapters { grid-template-columns: 1fr 1fr; }
     .chapter:nth-child(2n) { border-right: none; }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .hamburger { display: flex; }
+    .nav-links { display: none; }
+    .release { grid-template-columns: 24px 1fr; gap: 10px; }
+    .release .year { grid-column: 2; font-size: 10px; }
+    .release .len { display: none; }
+    .release .title { font-size: 18px; white-space: normal; overflow: visible; }
+    .release .title .cn { font-size: 14px; }
+    .hero-info .item .val { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
 </style>
 </head>
@@ -560,7 +601,21 @@
     <a href="https://weibo.com/u/7315867397" target="_blank" rel="noopener">갤러리 · Gallery</a>
   </div>
   <a href="https://github.com/hiation33-arch/liu-yuning-search" target="_blank" rel="noopener" class="nav-cta">검색 도우미 · Search</a>
+  <button class="hamburger" id="hamburger" aria-label="메뉴">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenu">✕ 닫기</button>
+  <a href="https://www.notion.so/33ffaf44f3828055ba43e34a7197a51f" target="_blank" onclick="closeMobileMenu()">무대 · Stage</a>
+  <a href="https://weibo.com/u/5456865382" target="_blank" onclick="closeMobileMenu()">채널 · Channels</a>
+  <a href="https://www.notion.so/e4afaf44f382827d82750138271c3ef0" target="_blank" onclick="closeMobileMenu()">음악 · Music</a>
+  <a href="https://www.notion.so/33ffaf44f382802facacc1982b6cfccb" target="_blank" onclick="closeMobileMenu()">투어 · Tour</a>
+  <a href="https://weibo.com/u/7315867397" target="_blank" onclick="closeMobileMenu()">갤러리 · Gallery</a>
+  <a href="https://github.com/hiation33-arch/liu-yuning-search" target="_blank" onclick="closeMobileMenu()">검색 도우미 · Search</a>
+</div>
 
 <!-- HERO -->
 <header class="hero">
@@ -573,7 +628,7 @@
   <div class="hero-inner">
     <div class="hero-meta">
       <div class="hero-meta-left">
-        <span class="mono hero-tag"><span class="dot"></span> 월드 투어 진행 중 · 新·生 Tour 2026</span>
+        <span class="mono hero-tag"><span class="dot"></span> 新·生 TOUR 2025–2026 · 투어 완료</span>
         <span class="mono">한국 팬 아카이브 · Vol. VII</span>
       </div>
       <span class="mono">Est. Shanghai · 2018</span>
@@ -810,55 +865,17 @@
         <span class="status done">공연 완료 · Completed</span>
         <span class="btn-ticket ghost">— 종료</span>
       </div>
-      <div class="tour-row today">
+      <div class="tour-row past">
         <div class="date">04.18<span class="m">2026 · Apr</span></div>
         <div class="city">Nanjing<span class="cn">난 징 · 南 京</span></div>
-        <div class="venue">Day 1–2 · FINAL STAGE</div>
-        <span class="status live"><span class="live-dot"></span>🔴 TODAY · 오늘 공연</span>
-        <a href="#" class="btn-ticket gold">최종 무대 →</a>
+        <div class="venue">Day 1–2 · Final Stage</div>
+        <span class="status done">공연 완료 · Completed</span>
+        <span class="btn-ticket ghost">— 종료</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <h3>Liu <em>Yuning</em><span class="cn">刘 · 宇 · 宁 — 류 · 위 · 닝</span></h3>
-      <p>팬들이 만든 비공식 아카이브 — 그의 목소리, 무대, 그리고 앞으로의 날들을 위해.</p>
-    </div>
-    <div class="footer-col">
-      <h4>둘러보기 · Explore</h4>
-      <ul>
-        <li><a href="#stage">무대 · Stage</a></li>
-        <li><a href="#music">음악 · Music</a></li>
-        <li><a href="#tour">투어 · Tour</a></li>
-        <li><a href="https://weibo.com/u/7315867397" target="_blank" rel="noopener">갤러리 · Gallery</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>듣기 · Listen</h4>
-      <ul>
-        <li><a href="#">QQ Music</a></li>
-        <li><a href="#">NetEase Cloud</a></li>
-        <li><a href="#">Spotify</a></li>
-        <li><a href="#">Apple Music</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>공식 계정 · Official</h4>
-      <ul>
-        <li><a href="https://weibo.com/u/5456865382" target="_blank" rel="noopener">류위닝 공식 웨이보</a></li>
-        <li><a href="https://weibo.com/u/7315867397" target="_blank" rel="noopener">류위닝 공작실 웨이보</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© MMXXVI · 비공식 팬 아카이브 · Unofficial Fan Archive</span>
-    <span>한국 팬들이 사랑을 담아 · Made with ♡ in Seoul</span>
-  </div>
-</footer>
 
 <script>
   function playVideo(el) {
@@ -883,6 +900,16 @@
     const el = document.getElementById('debut-counter');
     if (el) el.textContent = '+' + String(days).padStart(4, '0') + '일';
   })();
+
+
+  // Hamburger menu
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('closeMenu').addEventListener('click', closeMobileMenu);
 
   // Smooth scroll for nav links
   document.querySelectorAll('a[href^="#"]').forEach(a => {
